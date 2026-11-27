@@ -21,6 +21,32 @@ revealStyle.textContent = `
 `;
 document.head.appendChild(revealStyle);
 
+function setupFallingLeaves() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.querySelector(".falling-leaves")) return;
+
+  const container = document.createElement("div");
+  container.className = "falling-leaves";
+  container.setAttribute("aria-hidden", "true");
+
+  const colors = ["#F472B6", "#BE185D", "#FB7185", "#FDA4AF", "#C026D3"];
+
+  for (let index = 0; index < 24; index += 1) {
+    const leaf = document.createElement("span");
+    leaf.className = "falling-leaf";
+    leaf.style.setProperty("--leaf-left", `${(index * 37 + 7) % 100}%`);
+    leaf.style.setProperty("--leaf-size", `${12 + (index % 5) * 4}px`);
+    leaf.style.setProperty("--leaf-color", colors[index % colors.length]);
+    leaf.style.setProperty("--leaf-opacity", `${0.45 + (index % 4) * 0.12}`);
+    leaf.style.setProperty("--leaf-duration", `${9 + (index % 7) * 1.4}s`);
+    leaf.style.setProperty("--leaf-delay", `${-(index * 1.23).toFixed(2)}s`);
+    leaf.style.setProperty("--leaf-drift", `${-90 + (index % 9) * 23}px`);
+    container.appendChild(leaf);
+  }
+
+  document.body.appendChild(container);
+}
+
 function applyRevealAnimations() {
   const revealItems = document.querySelectorAll(
     ".reveal, .item-card, #hero, #about, #projects, #services, #contact"
@@ -240,7 +266,6 @@ function setupIntroTimeline() {
   const introTimeline = gsap.timeline({ defaults: { duration: 0.7, ease: "power2.out" } });
 
   introTimeline
-    .from("header nav a", { y: -30, opacity: 0, stagger: 0.08 })
     .from("#hero h1", { x: -50, opacity: 0, duration: 0.8 }, "-=0.3")
     .from("#hero p, #hero a", { y: 30, opacity: 0, stagger: 0.08 }, "-=0.5");
 
@@ -259,6 +284,7 @@ function initAnimation() {
   if (window.__marjorieAnimationInitialized) return;
   window.__marjorieAnimationInitialized = true;
 
+  setupFallingLeaves();
   applyRevealAnimations();
   setupThemeToggle();
   setupReplayIntro();

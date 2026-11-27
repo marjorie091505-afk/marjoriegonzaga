@@ -46,6 +46,48 @@
             line-height: 1.7;
         }
 
+        .falling-leaves {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .falling-leaf {
+            position: absolute;
+            top: -50px;
+            left: var(--leaf-left);
+            width: var(--leaf-size);
+            height: calc(var(--leaf-size) * 0.72);
+            background: var(--leaf-color);
+            border-radius: 90% 10% 90% 10%;
+            opacity: var(--leaf-opacity);
+            filter: drop-shadow(2px 3px 2px rgba(78, 35, 51, 0.12));
+            animation: leaf-fall var(--leaf-duration) var(--leaf-delay) linear infinite;
+        }
+
+        @keyframes leaf-fall {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+            }
+            35% {
+                transform: translate3d(var(--leaf-drift), 35vh, 0) rotate(150deg);
+            }
+            70% {
+                transform: translate3d(calc(var(--leaf-drift) * -0.45), 70vh, 0) rotate(300deg);
+            }
+            100% {
+                transform: translate3d(var(--leaf-drift), 110vh, 0) rotate(540deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .falling-leaves {
+                display: none;
+            }
+        }
+
         /* --- ADDED THIS SO THE PROGRESS BAR ALWAYS WORKS --- */
         #progressBar {
             position: fixed;
@@ -126,11 +168,25 @@
             flex-wrap: wrap;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions .clay-btn {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
         .logo {
             font-size: 28px;
             font-weight: 800;
             color: var(--clay-primary-dark);
             text-shadow: none;
+            white-space: nowrap;
         }
 
         nav ul {
@@ -140,6 +196,7 @@
             padding: 0;
             margin: 0;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         nav a {
@@ -149,6 +206,7 @@
             padding: 8px 16px;
             border-radius: 15px;
             transition: 0.3s;
+            white-space: nowrap;
         }
 
         nav a:hover {
@@ -308,8 +366,22 @@
             nav {
                 justify-content: center;
             }
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
             nav ul {
                 justify-content: center;
+                width: 100%;
+                gap: 4px;
+            }
+            nav a {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            .header-actions {
+                justify-content: center;
+                width: 100%;
             }
             .about-content {
                 grid-template-columns: 1fr;
