@@ -6,7 +6,8 @@
 		Send me a message!
 	</p>
 
-	<form id="contactForm" class="contact-form">
+	<form action="/api/contact" method="POST"
+	id="contactForm" class="contact-form">
 		<div>
 			<label for="name">Name</label>
 			<input
@@ -40,8 +41,42 @@
 			></textarea>
 		</div>
 
+		<div class="honeypot" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+        />
+    </div>
+
 		<button type="submit" class="clay-btn" style="margin-top: 10px; width: fit-content;">
 			Send Message
 		</button>
+		<p data-form-status class="form-status" role="status" aria-live="polite"></p>
 	</form>
 </section>
+
+<style>
+.honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.form-status {
+    min-height: 1.5rem;
+    margin: 10px 0 0;
+    font-weight: 700;
+}
+.form-status-success {
+    color: #166534;
+}
+.form-status-error {
+    color: #b91c1c;
+}
+</style>

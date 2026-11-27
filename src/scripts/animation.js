@@ -154,21 +154,40 @@ function setupContactForm() {
   if (!contactForm || contactForm.dataset.bound === "true") return;
   contactForm.dataset.bound = "true";
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const submitButton = contactForm.querySelector("button[type='submit']");
-    if (!submitButton) return;
+    const status = contactForm.querySelector("[data-form-status]");
+    if (!submitButton || !status) return;
 
     const originalText = submitButton.textContent;
-    submitButton.textContent = "Sent! ✨";
     submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    status.textContent = "";
+    status.className = "form-status";
 
-    window.setTimeout(() => {
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+      });
+
+      if (!response.ok || new URL(response.url).pathname === "/error") {
+        throw new Error("The message could not be sent.");
+      }
+
+      status.textContent = "Message submitted. Delivery may take a few minutes.";
+      status.className = "form-status form-status-success";
       contactForm.reset();
+    } catch (error) {
+      status.textContent =
+        error instanceof Error ? error.message : "The message could not be sent.";
+      status.className = "form-status form-status-error";
+    } finally {
       submitButton.textContent = originalText;
       submitButton.disabled = false;
-    }, 900);
+    }
   });
 }
 
