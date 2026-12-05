@@ -285,8 +285,8 @@ function setupIntroTimeline() {
   const introTimeline = gsap.timeline({ defaults: { duration: 0.7, ease: "power2.out" } });
 
   introTimeline
-    .from("#hero h1", { x: -50, opacity: 0, duration: 0.8 }, "-=0.3")
-    .from("#hero p, #hero a", { y: 30, opacity: 0, stagger: 0.08 }, "-=0.5");
+    .from("#hero h1", { x: -50, duration: 0.8 }, "-=0.3")
+    .from("#hero p, #hero a", { y: 30, stagger: 0.08 }, "-=0.5");
 
   window.__marjorieIntroTimeline = introTimeline;
 

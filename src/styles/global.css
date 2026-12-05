@@ -235,6 +235,15 @@
             text-align: center;
             padding: 80px 30px;
             background: var(--clay-surface);
+            min-height: min(520px, calc(100vh - 160px));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            scroll-margin-top: 180px;
         }
 
         #hero h1 {
@@ -362,7 +371,7 @@
             background: rgba(255, 255, 255, 0.1);
         }
 
-        @media (max-width: 750px) {
+        @media (max-width: 1000px) {
             nav {
                 justify-content: center;
             }
